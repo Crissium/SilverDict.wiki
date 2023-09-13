@@ -1,1 +1,3 @@
-Welcome to the SilverDict wiki!
+# SilverDict Wiki
+
+- [API Documentation](api)
