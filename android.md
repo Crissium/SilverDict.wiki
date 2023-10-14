@@ -1,0 +1,36 @@
+# Running SilverDict on Android
+
+## The mobile app
+
+See [SilverDict-mobile](https://github.com/Crissium/SilverDict-mobile).
+
+The mobile app is independent of the web app, though sharing the same back-end and much code. It has all the functionality you would expect from a dictionary app (except for the ability to manage dictionaries, which is not yet implemented) and looks more polished than the web app.
+
+After start-up, go to the settings and set the server address. The default is `http://localhost:2628`, which is the address of the server running on the same device. In order to connect to a server running on another device in the local network, you need to find out its IP address and change `localhost` to that one. Or you can also deploy the server on the Internet and connect to it from anywhere.
+
+## Running the server on Android
+
+The server is a Python application, so it can be run on Android using [Termux](https://termux.com/). After installation, first run `termux-setup-storage` to grant access to the external storage. Then download the archive `SilverDict.zip` from the [releases page](https://github.com/Crissium/SilverDict/releases) and unzip it somewhere. Now run the bash script `termux_setup.sh` inside the unzipped folder. It will install the necessary packages and set up a default dictionary source at `/sdcard/Documents/Dictionaries`. During the process, `pkg` may prompt you to choose between some options. Just press 'enter' to select the default in each case.
+
+Now you can run the server with `python server/server.py` and it will listen at `0.0.0.0:2628`. A convenient way to start the server is to use the Termux plug-in [Termux:Widget](https://f-droid.org/en/packages/com.termux.widget/): add the widget to the homescreen and put into `~/.shortcuts` a bash script like this:
+
+```bash
+#!/bin/bash
+python /storage/emulated/0/SilverDict/server/server.py
+```
+
+### For geeky users who know the command line
+
+Indexing dictionaries and creating the ngram index is a time-consuming process, so it is recommended to do it on a PC and then copy the files to the Android device. Follow the steps below to do that.
+
+1. Rename to your existing SilverDict directories (`~/.silverdict` and `~/.cache/SilverDict`) to something else, e.g. `.silverdict.old`.
+2. Start the server with `python server.py`.
+3. Put all dictionaries you'd use on Android into `~/.silverdict/source`.
+4. Run `curl http://localhost:2628/api/management/scan` to index the dictionaries, or do it in the web UI.
+5. Run `curl http://localhost:2628/api/management/create_ngram_table` to create the ngram index, or do it in the web UI, if you want to use the ngram search (both-sides expansion).
+6. Change `~/.silverdict/preferences.yaml` to your liking.
+7. Change the filenames in `~/.silverdict/dictionaries.yaml` to reflect their paths on Android.
+8. Fix any symbolic links in `.silverdict/cache/SilverDict`.
+9. Move `~/.silverdict` and `~/.cache/SilverDict` to Termux.
+
+Then you are all done.
