@@ -20,7 +20,7 @@
 
 ### Overview
 
-![Overview](/assets/img/webui/desktop/overview.png)
+![Overview](https://github.com/Crissium/SilverDict/assets/91039086/ee0a6f3e-6d06-4194-b3ec-e69444b285f1)
 
 The web UI is divided into three columns:
 - Left: search bar, suggestion, history
@@ -84,7 +84,7 @@ The mobile UI adopts a single-column layout.
 
 ### Search
 
-![Search](/assets/img/webui/mobile/search.png)
+![Search](https://github.com/Crissium/SilverDict/assets/91039086/0e0341b7-67a4-4fc4-8a0f-41de711bd93e)
 
 - When the search bar is empty, the history is shown; otherwise suggestions are shown.
 - Tap on a word to search for it.
@@ -95,7 +95,7 @@ The mobile UI adopts a single-column layout.
 
 ### Definition
 
-![Definition](/assets/img/webui/mobile/definition.png)
+![definition](https://github.com/Crissium/SilverDict/assets/91039086/bbd3985b-433f-40dd-ab37-3c077b8cb2f4)
 
 - Tap on the search bar to go back to the search page.
 - Tap on the icon showing multiple books to open the group selection dialogue.
