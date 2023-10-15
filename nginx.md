@@ -4,7 +4,7 @@ The custom HTTP server (`http_server/http_server.py`) is fine for local use, but
 
 ## Preparing the web app
 
-If you have simply downloaded an archive from the release page, the files contained in it set the server address to `localhost:2628` by default. You will need to change it to the address of your server by running `python change_server_address.py https://your.server.address` in the `http_server` directory. Then the files inside `http_server/build` are ready to be deployed.
+If you have simply downloaded an archive from the release page, the files contained in it set the server address to `localhost:2628` by default. You will need to change it to the address of your server by running `python change_server_address.py https://your.server.address/api` in the `http_server` directory. Then the files inside `http_server/build` are ready to be deployed.
 
 ---
 
