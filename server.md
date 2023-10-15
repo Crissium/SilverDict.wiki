@@ -16,7 +16,8 @@ SilverDict does not require much memory/CPU to run (106 MiB with 38 dictionaries
 10. Fix any symbolic links in `~/.silverdict/cache/SilverDict`.
 11. Move `~/.silverdict` and `~/.cache/SilverDict` to the target machine; it is recommended to first `tar` them.
 12. In the target machine, set the running mode to `server` in `.silverdict/preferences.yaml`.
-13. Start the server with systemd. You can find a sample unit file in the GitHub repo. It is not recommended to run the server as the root user.
+13. Inside `http_server` on the target machine, run `python change_server_address.py` to change the server address coded in the web app's JS files to the actual IP address of the machine, if you are deploying to a home server in the local network; run `python change_server_address.py Https://example.com/api` if the server is on the public Internet.
+14. Start the server with systemd. You can find a sample unit file in the GitHub repo. It is not recommended to run the server as the root user.
 
 ## Notes
 
