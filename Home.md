@@ -9,6 +9,7 @@
 - [Running on Android](android)
 - [Running on iOS](ios)
 - [Deploying to a resource-limited environment](server)
+- [Working behind nginx](nginx)
 
 ## Documentation for developers
 
