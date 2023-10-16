@@ -88,6 +88,10 @@ Chinese transliteration (简繁转换) is implemented with the library OpenCC. T
 
 Unlike Greek, you can also transliterate the definition text. Set your preference in `~/.silverdict/preferences.yaml`, which is well documented.
 
+#### Arabic
+
+The transliteration scheme used is [Buckwalter transliteration](https://en.wikipedia.org/wiki/Buckwalter_transliteration), with which you can type in ASCII characters to search for Arabic words without diacritics. Like Greek, no dependency is needed to enable Arabic transliteration. Just create a group with your Arabic dictionaries, and set the language to `ar`.
+
 ## Configuration without the web UI
 
 The web UI is currently buggy: inner dialogues are clipped, their overflown part hidden by the outer ones, when the dictionary list is not large enough. So you might find it useful to directly edit the configuration files.
