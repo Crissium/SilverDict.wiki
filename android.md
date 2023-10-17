@@ -34,3 +34,9 @@ Indexing dictionaries and creating the ngram index is a time-consuming process, 
 9. Move `~/.silverdict` and `~/.cache/SilverDict` to Termux.
 
 Then you are all done.
+
+### FAQ
+
+#### Why is the server not responding/very slow?
+
+Try turning off 'battery optimisation' for Termux, which interferes with the server's ability to run in the background. Here's how to do it (on a Samsung Galaxy with Android 12): Settings -> Apps -> Termux -> Battery -> Unrestricted.
