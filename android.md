@@ -10,14 +10,16 @@ After start-up, go to the settings and set the server address. The default is `h
 
 ## Running the server on Android
 
-The server is a Python application, so it can be run on Android using [Termux](https://termux.com/). After installation, first run `termux-setup-storage` to grant access to the external storage. Then download the archive `SilverDict.zip` from the [releases page](https://github.com/Crissium/SilverDict/releases) and unzip it somewhere. Now run the bash script `termux_setup.sh` inside the unzipped folder. It will install the necessary packages and set up a default dictionary source at `/sdcard/Documents/Dictionaries`. During the process, `pkg` may prompt you to choose between some options. Just press 'enter' to select the default in each case.
+The server is a Python application, so it can be run on Android using [Termux](https://termux.com/). After installation, first run `termux-setup-storage` to grant access to the external storage. Then download the archive `SilverDict.zip` from the [releases page](https://github.com/Crissium/SilverDict/releases) and unzip it somewhere. Now run the bash script `termux_setup.sh` inside the unzipped folder. It will install the necessary packages, set up a default dictionary source at `/sdcard/Documents/Dictionaries` and create three shortcuts (see below). During the process, `pkg` may prompt you to choose between some options. Just press 'enter' to select the default in each case.
 
-Now you can run the server with `python server/server.py` and it will listen at `0.0.0.0:2628`. A convenient way to start the server is to use the Termux plug-in [Termux:Widget](https://f-droid.org/en/packages/com.termux.widget/): add the widget to the homescreen and put into `~/.shortcuts` a bash script like this:
+Now you can run the server with `python server/server.py` and it will listen at `0.0.0.0:2628`. A convenient way to start the server is to use the Termux plug-in [Termux:Widget](https://f-droid.org/en/packages/com.termux.widget/): add the widget to the home screen and put into `~/.shortcuts` a bash script like this:
 
 ```bash
 #!/bin/bash
 python /storage/emulated/0/SilverDict/server/server.py
 ```
+
+If you set SilverDict up with the bash script, three shortcuts `SilverDict-Server.sh`, `SilverDict-HTTP.sh`, `SilverDict-Stop.sh` will be created in `~/.shortcuts`. The first one starts the server in the background, saving the log to `~/.silverdict/server.log`; the second starts the HTTP server in the background, saving the log to `~/.silverdict/http_server.log`; the third stops the servers and release the acquired wakelock. Please note that the port of the HTTP server might not be immediately released after the server is killed. So if you cannot connect to the HTTP server, please wait for a while and try starting it again.
 
 ### For geeky users who know the command line
 
