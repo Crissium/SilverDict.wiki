@@ -1,12 +1,56 @@
 # Running SilverDict on Android
 
+- [Running SilverDict on Android](#running-silverdict-on-android)
+  * [The mobile app](#the-mobile-app)
+    + [A guide to the UI](#a-guide-to-the-ui)
+      - [Query](#query)
+      - [Library](#library)
+        * [Dictionaries](#dictionaries)
+        * [Groups](#groups)
+        * [Sources](#sources)
+      - [Settings](#settings)
+  * [Running the server on Android](#running-the-server-on-android)
+    + [For geeky users who know the command line](#for-geeky-users-who-know-the-command-line)
+    + [FAQ](#faq)
+      - [Why is the server not responding/very slow?](#why-is-the-server-not-responding-very-slow-)
+
 ## The mobile app
 
 See [SilverDict-mobile](https://github.com/Crissium/SilverDict-mobile).
 
-The mobile app is independent of the web app, though sharing the same back-end and much code. It has all the functionality you would expect from a dictionary app (except for the ability to manage dictionaries, which is not yet implemented) and looks more polished than the web app.
+The mobile app is independent of the web app, though sharing the same back-end and much code. It has all the functionality you would expect from a dictionary app and looks more polished than the web app.
 
 After start-up, go to the settings and set the server address. The default is `http://localhost:2628`, which is the address of the server running on the same device. In order to connect to a server running on another device in the local network, you need to find out its IP address and change `localhost` to that one. Or you can also deploy the server on the Internet and connect to it from anywhere.
+
+### A guide to the UI
+
+#### Query
+
+- When the search bar is empty, history is displayed; otherwise suggestions are displayed.
+- Tap on the bookshelf icon to select groups or jump to a specific dictionary.
+- Tap on a word to search for it.
+![Screenshot_1697784182](https://github.com/Crissium/SilverDict/assets/91039086/c884a936-d79c-4b57-b2ec-926884dbeacd)
+- If you see little boxes or question marks, please download additional fonts in the settings page (see below).
+
+#### Library
+
+##### Dictionaries
+
+- Tap on one to rename or delete
+- Long-press (drag-and-drop) to reorder. Their relative order will be reflected in all groups.
+
+##### Groups
+
+- Long-press on Languages/Dictionaries to edit.
+- Drag and drop to reorder.
+
+##### Sources
+
+No 'hidden' features here.
+
+#### Settings
+
+- Additional fonts: here you can select which scripts (instead of languages) you would like to download additional fonts for. They will be downloaded and cached next time you start a new query.
 
 ## Running the server on Android
 
