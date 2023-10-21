@@ -11,9 +11,10 @@
   * [Enabling additional features](#enabling-additional-features)
     + [Both-sides suggestion matching](#both-sides-suggestion-matching)
     + [Morphology analysis](#morphology-analysis)
-    + [Transliteration (Greek and Chinese currently)](#transliteration--greek-and-chinese-currently-)
+    + [Transliteration](#transliteration)
       - [Greek](#greek)
       - [Chinese](#chinese)
+      - [Arabic](#arabic)
   * [Configuration without the web UI](#configuration-without-the-web-ui)
 
 ## Setting up
@@ -74,7 +75,7 @@ Myspell/Hunspell dictionaries are usually distributed as packages on Linux (unde
 
 For morphology features (word stemming and spelling suggestions) to work, you must add the corresponding language code to a group's language list, then all queries against the group will be processed by Hunspell.
 
-### Transliteration (Greek and Chinese currently)
+### Transliteration
 
 Like morphology analysis, transliteration only works for groups with their language field properly set. For example, to search for 'ἀγαθός' with 'agaqos', you need to create a group with your Greek lexicons, and set the language to `el`.
 
