@@ -1,16 +1,10 @@
 # Working behind nginx
 
-The custom HTTP server (`http_server/http_server.py`) is fine for local use, but a real HTTP server such as nginx and Apache might be your best choice if you are deploying SilverDict to the cloud. There are plenty of guides around the web on how to set up nginx to host a web site, so I will not go into details here. But do make sure you at least have made the nginx default page show up before proceeding.
+The bare WSGI server is fine for local use, but a real HTTP server such as nginx and Apache might be your best choice if you are deploying SilverDict to the cloud. There are plenty of guides around the web on how to set up nginx to host a web site, so I will not go into details here. But do make sure you at least have made the nginx default page show up before proceeding.
 
 ## Preparing the web app
 
-If you have simply downloaded an archive from the release page, the files contained in it set the server address to `localhost:2628` by default. You will need to change it to the address of your server by running `python change_server_address.py https://your.server.address/api` in the `http_server` directory. Then the files inside `http_server/build` are ready to be deployed.
-
----
-
-If you do not plan to deploy SilverDict to the root of your domain, you will need to change the `homepage` field in `client/package.json` to the path you want to deploy to. (Do not forget to change the server address in `client/src/config.js`.) Then you have to run `yarn build` yourself. The files will be generated in `client/build`.
-
----
+Everything you need is inside `server/build`. If you do not plan to deploy SilverDict to the root of your domain, you will need to change the `homepage` field in `client/package.json` to the path you want to deploy to. (Do not forget to change the server address in `client/src/config.js`.) Then you have to run `yarn build` yourself. The files will be generated in `client/build`.
 
 ## Deployment
 
