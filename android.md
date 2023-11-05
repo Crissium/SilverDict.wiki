@@ -13,6 +13,7 @@
     + [For geeky users who know the command line](#for-geeky-users-who-know-the-command-line)
     + [FAQ](#faq)
       - [Why is the server not responding/very slow?](#why-is-the-server-not-responding-very-slow-)
+	  - [My phone boasts better specs than my PC, but SilverDict is slower on the former.](#my-phone-boasts-better-specs-than-my-pc-but-silverdict-is-slower-on-the-former)
 
 ## The mobile app
 
@@ -86,3 +87,9 @@ Then you are all done.
 #### Why is the server not responding/very slow?
 
 Try turning off 'battery optimisation' for Termux, which interferes with the server's ability to run in the background. Here's how to do it (on a Samsung Galaxy with Android 12): Settings -> Apps -> Termux -> Battery -> Unrestricted.
+
+#### My phone boasts better specs than my PC, but SilverDict is slower on the former.
+
+See [this discussion](https://github.com/termux/termux-app/issues/3689).
+
+In short, it is probably due to the inherent limitation of the Android platform and the Arm architecture.
