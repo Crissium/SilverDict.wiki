@@ -21,6 +21,5 @@ SilverDict does not require much memory/CPU to run (106 MiB with 38 dictionaries
 ## Notes
 
 - MDict dictionaries use several times more memory than other formats.
-- DSL dictionaries take the longest time to look up, as the parser is written in pure Python.
 - HTML-formatted StarDict dictionaries are the best in terms of performance.
 - Hunspell dictionaries use a large amount of memory, so be careful when using them, and only use them for languages you need.
