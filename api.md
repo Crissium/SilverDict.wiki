@@ -71,9 +71,16 @@
 - Parameters:
   - `group_name`: The name of the group to search in.
   - `key`: The key to search for.
-- Returns: An array of suggestions, the size of which is configurable.
+  - `timestamp` (optional): The timestamp of the request, in milliseconds since the epoch.
+- Returns: An object, with:
+  - If `timestamp` is set:
+	- `suggestions`: an array of suggestions,
+	- `timestamp`: the request timestamp sent back as is.
+  - Otherwise:
+    - `suggestions`: an array of suggestions,
+	- `timestamp`: the timestamp of the request received by the server, in seconds since the epoch.
 - Description: Matching order:
-  1. The key itself if it is a word of any language in the group. (e.g., in Portuguese, avo -> avo, avó, avô)
+  1. The key itself if it is a word of any language in the group, inflected or not. (e.g., in Portuguese, avo -> [avo, avó, avô], otima -> ótima)
   2. Words beginning with the key (`key%`).
   3. Words containing the key (`%key%`), if both-sides expansion is enabled.
   4. Spelling suggestions, when the three previous steps yield no results.

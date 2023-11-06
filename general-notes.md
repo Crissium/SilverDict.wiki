@@ -66,7 +66,7 @@ SilverDict comes with an in-app updater that connects to GitHub to check for new
 
 ### Loading dictionary files into memory
 
-SilverDict cannot make use of the full power of your processors because of the GIL. To speed up the search, you could try loading some dictionary files into memory: create a group named 'Memory' without quotes (the languages do no matter), and add the dictionaries to it. Next time the server will load them into the memory directly. You do not have to query against the Memory group to take advantage to this feature.
+SilverDict cannot make use of the full power of your processors because of the GIL. To speed up the search, you could try loading some dictionary files into memory: create a group named 'Memory' without quotes (the languages do not matter), and add the dictionaries to it. Next time the server will load them into the memory directly. You do not have to query against the Memory group to take advantage to this feature.
 
 The improvement varies. I myself could only observe a 10% speedup, but one user reported a 40% speedup on Android.
 
