@@ -1,6 +1,6 @@
 # Deploying to a resource-limited environment
 
-SilverDict does not require much memory/CPU to run (106 MiB with 38 dictionaries), but there are some techniques to improve performance and reduce memory usage in a resource-limited environment like a router or a VPS.
+SilverDict does not require much memory/CPU to run (91.3 MiB with 40 dictionaries and three morphology dictionaries, Python 3.11), but there are some techniques to improve performance and reduce memory usage in a resource-limited environment like a router or a VPS.
 
 ## Steps
 
