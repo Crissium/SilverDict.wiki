@@ -59,7 +59,6 @@ To avoid clutter, first remove the subdirectory `server/build`, then download an
 
 ## Enabling additional features
 
-
 ### In-app updater
 
 SilverDict comes with an in-app updater that connects to GitHub to check for new releases and automatically downloads the archives when the server is started. This could be annoying and is disabled by default. To enable it, you need to edit `.silverdict/preferences.yaml`, and set `check_for_updates` to `true`.
@@ -75,6 +74,8 @@ The improvement varies. I myself could only observe a 10% speedup, but one user 
 This feature is disabled by default. When enabled, suggestions for 'help', for example, would include both 'help', 'helpful', etc. and 'whelp', 'unhelpful', etc. In order to enable it, you need to edit `.silverdict/preferences.yaml`, which is well documented. Then you should create the ngram index by clicking on the relevant button in the settings dialogue in the web UI. It may take a while.
 
 Each time a dictionary is added or deleted, you need to manually update the index.
+
+If the creation speed is too slow and you are willing to trade space for time, edit `.silverdict/preferences.yaml` and set `ngram_stores_keys` to `true`.
 
 ### Morphology analysis
 
