@@ -12,6 +12,7 @@
 	+ [In-app updater](#in-app-updater)
     + [Loading dictionary files into memory](#loading-dictionary-files-into-memory)
     + [Both-sides suggestion matching](#both-sides-suggestion-matching)
+	+ [StarDict .syn files support](#stardict-syn-files-support)
     + [Morphology analysis](#morphology-analysis)
     + [Transliteration](#transliteration)
       - [Greek](#greek)
@@ -76,6 +77,14 @@ This feature is disabled by default. When enabled, suggestions for 'help', for e
 Each time a dictionary is added or deleted, you need to manually update the index.
 
 If the creation speed is too slow and you are willing to trade space for time, edit `.silverdict/preferences.yaml` and set `ngram_stores_keys` to `true`.
+
+### StarDict .syn files support
+
+Support for these files is disabled by default, because they are often completely useless. Here's a sample:
+
+`'soudanien': ['soudanienne', 'soudaniennes', 'soudaniens'], 'soudure': ['soudures'], 'soufflage': ['soufflages'], 'soufflant': ['soufflante', 'soufflantes', 'soufflants'], 'soufflard': ['soufflards'], 'soufflerie': ['souffleries'], 'souffle': ['souffles'], 'soufflet': ['soufflets'], 'soufflette': ['soufflettes'], 'souffleur': ['souffleurs', 'souffleuse', 'souffleuses'], 'soufflure': ['soufflures'], 'soufflé': ['soufflée', 'soufflées', 'soufflés'], 'souffrance': ['souffrances'], 'souffrant': ['souffrante', 'souffrantes', 'souffrants'], 'souffreteux': ['souffreteuse', 'souffreteuses'], 'souffre-douleur': ['souffrir douleur'], 'souhaitable': ['souhaitables'], 'souhait': ['souhaits'], 'souillard': ['souillards'], 'souille': ['souilles'], 'souillure': ['souillures'], 'soulagement': ['soulagements'], 'soulte': ['soultes'], 'soulèvement': ['soulèvements'], 'soumission': ['soumissions'], 'soupape': ['soupapes']`
+
+If you would like to enable it, edit `.silverdict/preferences.yaml` and set `stardict_load_syns` to `true`.
 
 ### Morphology analysis
 
