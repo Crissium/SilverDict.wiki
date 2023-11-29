@@ -1,20 +1,5 @@
 # Running SilverDict on Android
 
-- [Running SilverDict on Android](#running-silverdict-on-android)
-  * [The mobile app](#the-mobile-app)
-    + [A guide to the UI](#a-guide-to-the-ui)
-      - [Query](#query)
-      - [Library](#library)
-        * [Dictionaries](#dictionaries)
-        * [Groups](#groups)
-        * [Sources](#sources)
-      - [Settings](#settings)
-  * [Running the server on Android](#running-the-server-on-android)
-    + [For geeky users who know the command line](#for-geeky-users-who-know-the-command-line)
-    + [FAQ](#faq)
-      - [Why is the server not responding/very slow?](#why-is-the-server-not-responding-very-slow-)
-	  - [My phone boasts better specs than my PC, but SilverDict is slower on the former.](#my-phone-boasts-better-specs-than-my-pc-but-silverdict-is-slower-on-the-former)
-
 ## The mobile app
 
 See [SilverDict-mobile](https://github.com/Crissium/SilverDict-mobile).

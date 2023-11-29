@@ -1,21 +1,5 @@
 # A hopefully complete usage guide to the web UI
 
-- [A usage guide to the web UI](#a-hopefully-complete-usage-guide-to-the-web-ui)
-  * [Desktop](#desktop)
-    + [Overview](#overview)
-    + [Left column](#left-column)
-      - [Suggestion](#suggestion)
-      - [History](#history)
-    + [Middle column](#middle-column)
-    + [Right column](#right-column)
-      - [Dictionary management (one book)](#dictionary-management--one-book-)
-      - [Group management (multiple books)](#group-management--multiple-books-)
-      - [Settings (cog)](#settings--cog-)
-      - [Group selection](#group-selection)
-  * [Mobile](#mobile)
-    + [Search](#search)
-    + [Definition](#definition)
-
 ## Desktop
 
 ### Overview
