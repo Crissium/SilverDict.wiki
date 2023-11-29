@@ -1,25 +1,5 @@
 # General usage notes
 
-- [General usage notes](#general-usage-notes)
-  * [Setting up](#setting-up)
-    + [Linux/MacOS](#linux-macos)
-    + [Windows](#windows)
-  * [Starting the server](#starting-the-server)
-    + [Linux/MacOS](#linux-macos-1)
-    + [Windows](#windows-1)
-  * [Update](#update)
-  * [Enabling additional features](#enabling-additional-features)
-	+ [In-app updater](#in-app-updater)
-    + [Loading dictionary files into memory](#loading-dictionary-files-into-memory)
-    + [Both-sides suggestion matching](#both-sides-suggestion-matching)
-	+ [StarDict .syn files support](#stardict-syn-files-support)
-    + [Morphology analysis](#morphology-analysis)
-    + [Transliteration](#transliteration)
-      - [Greek](#greek)
-      - [Chinese](#chinese)
-      - [Arabic](#arabic)
-  * [Configuration without the web UI](#configuration-without-the-web-ui)
-
 ## Setting up
 
 ### Linux/MacOS
@@ -111,6 +91,10 @@ Unlike Greek, you can also transliterate the definition text. Set your preferenc
 #### Arabic
 
 The transliteration scheme used is [Buckwalter transliteration](https://en.wikipedia.org/wiki/Buckwalter_transliteration), with which you can type in ASCII characters to search for Arabic words without diacritics. Like Greek, no dependency is needed to enable Arabic transliteration. Just create a group with your Arabic dictionaries, and set the language to `ar`.
+
+### Custom transformation scripts
+
+You could write custom Python scripts for certain dictionaries to transform the generated HTML. They should be put inside `server/app/transformation`. The only API requirement is that you should provide a function that takes a string and returns a string, then register it in `__init__.py`. There is an example script `server/app/transformation/michaelis.py` for the Michaelis Portuguese dictionaries.
 
 ## Configuration without the web UI
 
