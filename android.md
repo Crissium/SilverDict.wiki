@@ -6,7 +6,7 @@ See [SilverDict-mobile](https://github.com/Crissium/SilverDict-mobile).
 
 The mobile app is independent of the web app, though sharing the same back-end and much code. It has all the functionality you would expect from a dictionary app and looks more polished than the web app.
 
-After start-up, go to the settings and set the server address. The default is `http://localhost:2628`, which is the address of the server running on the same device. In order to connect to a server running on another device in the local network, you need to find out its IP address and change `localhost` to that one. Or you can also deploy the server on the Internet and connect to it from anywhere.
+After start-up, go to the settings and set the server address. The default is `http://localhost:2628`, which is the address of the server running on the same device. To connect to a server running on another device in the local network, you need to find out its IP address and change `localhost` to that one. Or you can also deploy the server on the Internet and connect to it from anywhere.
 
 ### A guide to the UI
 
@@ -50,6 +50,21 @@ python /storage/emulated/0/SilverDict/server/server.py
 ```
 
 If you set SilverDict up with the bash script, two shortcuts `SilverDict-Start.sh` and `SilverDict-Stop.sh` will be created in `~/.shortcuts`. The first one acquires a wakelock, starts the server in the background, saving the log to `~/.silverdict/server.log`; the second stops the server and release the acquired wakelock.
+
+Note: the installation script installs the legacy PyHunspell. [Sibel](https://github.com/Crissium/sibel) is recommended as an alternative. It doesn't install Xapian or the Python bindings. To use full-text search, first install the Xapian packages with pkg and grab the source code of `xapian-bindings` and run the following commands:
+
+```bash
+pkg install libxapian xapian-tools binutils-is-llvm
+pip install sphinx
+
+export CFLAGS=$(python-config --cflags)
+export CXXFLAGS=$(python-config --cflags)
+export LDFLAGS=$(python-config --ldflags)
+export LIBS=$(python-config --libs)
+./configure --prefix=$PREFIX --with-python3
+make
+make install
+```
 
 ### For geeky users who know the command line
 

@@ -8,13 +8,13 @@
 2. Create a virtual environment if you like.
 3. Download `SilverDict.zip` from the release page and extract it.
 4. Install the requirements in `server/requirements.txt` either with pip or your distribution's package manager.
-5. Optional: install the development package of Hunspell, then install the Python bindings with pip if you want to use Hunspell dictionaries. Read more about it below.
-6. Optional: install OpenCC's shared library and the Python package if you need the feature of converting between Simplified and Traditional Chinese. Read more about it below.
+5. Optional: install the development package of Hunspell, then install the Python bindings with pip if you want to use Hunspell dictionaries. Read more about it [below](#morphology-analysis).
+6. Optional: install OpenCC's shared library and the Python package if you need the feature of converting between Simplified and Traditional Chinese. Read more about it [below](#chinese).
 7. Refer to the section below to see how to start the server.
-8. Open the web interface at in your browser, click on the settings icon, and you would see a default dictionary source. You can add more or just put all dictionaries in the default source directory.
-9. Click on the 'Rescan' button **ONCE** and wait for the dictionary list to appear. If you have a lot of dictionaries, it may take a while. Alternatively, you can check the progress in the command line.
-10. Optional: give the dictionaries some nice aliases by clicking on the first icon (the one showing a single book), clicking on the icon showing a pencil next to the dictionary name, changing it, and pressing Enter.
-11. Optional: group the dictionaries by clicking on the second icon (the one showing multiple books).
+8. Open the web interface at in your browser, navigate to Library -> Sources, and you would see a default dictionary source. You can add more or just put all dictionaries in the default source directory. Scanning is recursive.
+9. Click on the 'Refresh' button to let SilverDict find and index your dictionaries automatically. If you have a lot of dictionaries, it may take a while. Alternatively, you can check the progress in the command line.
+10. Optional: give the dictionaries some nice aliases in the Dictionaries tab.
+11. Optional: group the dictionaries in the Groups tab.
 
 ### Windows
 
@@ -25,7 +25,7 @@ A complete Python environment with all the dependencies is bundled with the serv
 ### Linux/MacOS
 
 ```bash
-python3.10 server/server.py
+python server/server.py
 ```
 
 The command will start the dictionary server on port 2628. It is the same as dictd, but the protocol is plain HTTP rather than DICT. It also takes an optional argument to specify the address and port to listen on, e.g. `python3.10 server/server.py 0.0.0.0` to listen on all interfaces at port 2628, or `python3.10 server/server.py 192.168.1.1:80` to listen on port 80 of the interface with the IP address (to serve the LAN). You can also put the address in the configuration file `~/.silverdict/preferences.yaml`.
@@ -68,7 +68,17 @@ If you would like to enable it, edit `.silverdict/preferences.yaml` and set `sta
 
 ### Morphology analysis
 
-Morphology analysis is implemented with Hunspell, like GoldenDict. You need to install the development package of Hunspell (`hunspell-devel` on openSUSE), then install the python package `hunspell` with pip. The Windows version already has the Hunspell library and the Python package installed.
+Morphology analysis is implemented with Hunspell, like GoldenDict. You need to install the development package of Hunspell (`libhunspell-dev` on Debian), then install either of the two Python packages listed below.
+
+#### Sibel (recommended)
+
+[Sibel](https://github.com/Crissium/sibel) is developed by myself as a faster and easier to use alternative to the old, unmaintained PyHunspell. In addition to libhunspell, it also uses libicu so you need to have `libicu-dev` installed to build it. Please refer to the 'Installation' section of its Readme to see how to install it.
+
+#### PyHunspell
+
+SilverDict also works with PyHunspell. Install it with `pip install hunspell` or your distro's package manager.
+
+#### Hunspell dictionaries
 
 Myspell/Hunspell dictionaries are usually distributed as packages on Linux (under `/usr/share/hunspell`) and MacOS. Sources of additional dictionaries can be found in [here](https://github.com/hunspell/hunspell#dictionaries). SilverDict looks for Hunspell dictionaries in `~/.silverdict/hunspell`, and you should link/copy the .aff/.dic files there. The filename should be in the format of `[ISO 639-1 language code].aff/dic`, e.g. `en.aff` & `en.dic`, `en_CA.aff` will be ignored.
 
@@ -97,8 +107,6 @@ The transliteration scheme used is [Buckwalter transliteration](https://en.wikip
 You could write custom Python scripts for certain dictionaries to transform the generated HTML. They should be put inside `server/app/transformation`. The only API requirement is that you should provide a function that takes a string and returns a string, then register it in `__init__.py`. There is an example script `server/app/transformation/michaelis.py` for the Michaelis Portuguese dictionaries.
 
 ## Configuration without the web UI
-
-The web UI is currently buggy: inner dialogues are clipped, their overflown part hidden by the outer ones, when the dictionary list is not large enough. So you might find it useful to directly edit the configuration files.
 
 The configurations are in `~/.silverdict` and all are in the human-readable YAML format.
 - `dictionaries.yaml` is the dictionary list, and you can edit the display names or reorder the dictionaries here, but do not touch `dictionary_name`, which is used to identify the dictionaries internally.
