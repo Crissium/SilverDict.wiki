@@ -33,6 +33,10 @@ Full-text search mode only eliminates suggestions.
 
 - Click on a dictionary to navigate to that one. In Anki mode this copies the HTML content to the clipboard as well.
 
+Here's how to copy the HTML mark-up into Anki, as shown below. First click on the `<>` icon in the top right corner of each field to enable HTML editor, then paste the copied HTML into it and you'll see nicely formatted articles show up above.
+
+![anki](https://github.com/Crissium/SilverDict/assets/91039086/ad73d28b-a837-4bb4-adaa-9a70cb338c27)
+
 ### Management
 
 - In the Dictionaries and Sources tabs, you could use drag-and-drop to reorder the dictionaries/groups.
