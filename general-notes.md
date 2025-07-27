@@ -119,6 +119,10 @@ SilverDict uses the powerful Xapian engine as the back-end. To make it work, ins
 
 To get started, create a group named 'Xapian' (without quotes), and add the dictionaries you'd like to be indexed to it. Then go to Settings and create the full-text search index. If you need diacritic-insensitive search, edit `preferences.yaml` and set `full_text_search_diacritic_insensitive` to `true`.
 
+### Disable autoplay
+
+Autoplay is enable by default, which means that the browser will automatically play an audio file embedded into one of the definition texts. To disable this behaviour, edit `preferences.yaml` and set `autoplay_audio` to `false`.
+
 ## Configuration without the web UI
 
 The configurations are in `~/.silverdict` and all are in the human-readable YAML format.
